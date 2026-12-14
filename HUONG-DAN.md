@@ -7,7 +7,7 @@
 | `noi-dung.js` | **Toàn bộ chữ, số, link trên website** | Sửa file này khi đổi nội dung |
 | `index.html`, `style.css`, `app.js` | Giao diện trang chủ | Không cần sửa |
 | `ung-dung.html` | Trang mở web app HS, GV, mô phỏng, game bên trong website | Không cần sửa |
-| `assets/` | Logo, hình Waygo, ảnh | Chép ảnh mới vào đây |
+| `assets/` | Logo, hình Wego, ảnh | Chép ảnh mới vào đây |
 | `mo-phong/` | Bản sao S.way 3D Lab | Chép đè khi 3D Lab có bản mới |
 
 ## Sửa nội dung (chỉ cần `noi-dung.js`)
@@ -19,7 +19,7 @@
 - **Phát hành game mới**: dán link game vào `link: ""` của game đó; nhãn "Sắp ra mắt" tự đổi thành nút "Chơi ngay".
 - **Thêm ứng dụng mới vào Góc học tập** (ví dụ Bảng trình chiếu): chép một khối trong mục 10 `ungDung`, đổi `id`, `ten`, `link`.
 - **Ảnh giám đốc**: chép ảnh vào `assets/`, ghi `anh: "assets/giam-doc.jpg"` ở mục 9.
-- **Hình Waygo chính thức**: chép hình vào `assets/`, ghi tên file vào `hinh` ở mục 4.
+- **Hình Wego chính thức**: chép hình vào `assets/`, ghi tên file vào `hinh` ở mục 4.
 
 Nếu sau khi sửa trang hiện dòng báo lỗi màu đỏ, nghĩa là thiếu một dấu nháy hoặc dấu phẩy ở chỗ vừa sửa.
 

@@ -55,15 +55,23 @@ window.SWAY = {
     ]
   },
 
-  /* ---------- 4. LINH VẬT WAYGO ----------
-     Waygo đổi câu nói mỗi vài giây ở đầu trang. Thêm bớt câu tùy ý.
-     Muốn dùng hình Waygo của riêng mình: chép hình vào thư mục assets
-     rồi ghi tên file vào "hinh", ví dụ  hinh: "assets/waygo.png"        */
+  /* ---------- 4. LINH VẬT WEGO ----------
+     Wego đổi câu nói mỗi vài giây ở đầu trang. Thêm bớt câu tùy ý.
+     Hình Wego nằm trong thư mục assets. Mỗi vị trí dùng một tư thế:
+       hinh        = Wego ở đầu trang
+       hinhLienHe  = Wego ở khung liên hệ
+       hinhNut     = Wego ở nút tròn góc phải màn hình
+       hinhDangTai = Wego khi đang mở ứng dụng
+     Các tư thế đang có: wego-wave, wego-read, wego-cheer, wego-wink, wego-ask.
+     Muốn thêm tư thế khác: chép hình vào assets rồi ghi tên file vào đây.   */
   waygo: {
-    hinh: "assets/waygo.svg",
-    gioiThieu: "Waygo là người bạn dẫn đường của S.way: luôn đi trước một bước để chỉ lối, và đi bên cạnh để cổ vũ.",
+    hinh: "assets/wego-wave.png",
+    hinhLienHe: "assets/wego-cheer.png",
+    hinhNut: "assets/wego-wink.png",
+    hinhDangTai: "assets/wego-ask.png",
+    gioiThieu: "Wego là người bạn dẫn đường của S.way: luôn đi trước một bước để chỉ lối, và đi bên cạnh để cổ vũ.",
     loiNoi: [
-      "Chào bạn! Mình là Waygo, cùng đi nhé!",
+      "Chào bạn! Mình là Wego, cùng đi nhé!",
       "Hôm nay bạn đã luyện tập chưa?",
       "Sai thì sửa, đi tiếp là tới!",
       "Thử một mô phỏng 3D xem sao?",

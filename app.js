@@ -11,7 +11,7 @@
   var show = function (a) { return (a || []).filter(function (x) { return x && !x.an; }); };
   var tel = function (s) { return 'tel:' + String(s).replace(/\D/g, ''); };
   var appUrl = function (a) { return a.nhung ? 'ung-dung.html?id=' + encodeURIComponent(a.id) : a.link; };
-  var waygoImg = (D.waygo && D.waygo.hinh) || 'assets/waygo.svg';
+  var waygoImg = (D.waygo && D.waygo.hinh) || 'assets/wego-wave.png';
 
   var NAMES = {
     'dac-trung': 'Đặc trưng', 'khoa-hoc': 'Khóa học', 'goc-hoc-tap': 'Góc học tập', 'game': 'Game RPG',
@@ -51,7 +51,7 @@
           '<span class="chip c1">🧪 Mô phỏng 3D</span>' +
           '<span class="chip c2">🎮 Game RPG</span>' +
           '<span class="chip c3">💻 Luyện tập online</span>' +
-          '<img class="waygo" src="' + esc(waygoImg) + '" alt="Waygo – linh vật dẫn đường của S.way">' +
+          '<img class="waygo" src="' + esc(waygoImg) + '" alt="Wego – linh vật dẫn đường của S.way">' +
         '</div>' +
       '</div><div class="stats">' + stats + '</div></div>';
 
@@ -158,7 +158,7 @@
         '<div class="row">' +
           (T.zalo ? '<a class="btn btn-red" href="https://zalo.me/' + esc(T.zalo) + '" target="_blank" rel="noopener">Nhắn Zalo</a>' : '') +
           (T.fanpage ? '<a class="btn btn-ghost" href="' + esc(T.fanpage) + '" target="_blank" rel="noopener">Fanpage S.way</a>' : '') +
-        '</div><img class="wg" src="' + esc(waygoImg) + '" alt=""></div>' +
+        '</div><img class="wg" src="' + esc((D.waygo && D.waygo.hinhLienHe) || waygoImg) + '" alt=""></div>' +
       '<div class="map reveal"><iframe loading="lazy" title="Bản đồ đến S.way" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=' +
         encodeURIComponent(T.diaChi || '') + '&output=embed"></iframe></div>' +
       '</div></div></section>';
@@ -214,10 +214,10 @@
       document.querySelectorAll('#sections > section').forEach(function (s) { spy.observe(s); });
     } else els.forEach(function (e) { e.classList.add('in'); });
 
-    // Waygo dẫn đường: nút về góc học tập
+    // Wego dẫn đường: nút về góc học tập
     var g = document.createElement('button');
-    g.className = 'guide'; g.title = 'Waygo dẫn bạn tới Góc học tập'; g.setAttribute('aria-label', g.title);
-    g.innerHTML = '<img src="' + esc(waygoImg) + '" alt="">';
+    g.className = 'guide'; g.title = 'Wego dẫn bạn tới Góc học tập'; g.setAttribute('aria-label', g.title);
+    g.innerHTML = '<img src="' + esc((D.waygo && D.waygo.hinhNut) || waygoImg) + '" alt="">';
     g.addEventListener('click', function () {
       var t = $('#goc-hoc-tap') || $('#top'); t.scrollIntoView({ behavior: 'smooth' });
     });

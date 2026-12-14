@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Góc học tập – S.way</title>
-<link rel="icon" href="assets/waygo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/wego-wave.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
   </div>
 </div>
 <div class="stage" id="stage">
-  <div class="load" id="load"><div><img id="wg" src="assets/waygo.svg" alt=""><p id="msg">Waygo đang mở ứng dụng…</p><small>Nếu chờ lâu không thấy, hãy bấm “Mở tab mới”.</small></div></div>
+  <div class="load" id="load"><div><img id="wg" src="assets/wego-ask.png" alt=""><p id="msg">Wego đang mở ứng dụng…</p><small>Nếu chờ lâu không thấy, hãy bấm “Mở tab mới”.</small></div></div>
 </div>
 
 <script src="noi-dung.js"></script>
@@ -59,7 +59,7 @@
     .concat(games.map(function (g) { return { key: 'game=' + encodeURIComponent(g.ma), ten: '🎮 ' + g.ten, link: g.link }; }));
   var want = q.get('game') ? 'game=' + encodeURIComponent(q.get('game')) : 'id=' + encodeURIComponent(q.get('id') || '');
   var cur = items.filter(function (i) { return i.key === want; })[0] || items[0];
-  if (D.waygo && D.waygo.hinh) document.getElementById('wg').src = D.waygo.hinh;
+  if (D.waygo && (D.waygo.hinhDangTai || D.waygo.hinh)) document.getElementById('wg').src = D.waygo.hinhDangTai || D.waygo.hinh;
 
   document.getElementById('tabs').innerHTML = items.map(function (i) {
     return '<a href="ung-dung.html?' + i.key + '"' + (i === cur ? ' class="on" aria-current="page"' : '') + '></a>';
