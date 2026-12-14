@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" role="img" aria-label="Waygo, linh vật của S.way">
+  <defs>
+    <linearGradient id="wg-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5570b8"/>
+      <stop offset="1" stop-color="#34497f"/>
+    </linearGradient>
+    <linearGradient id="wg-heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2574c"/>
+      <stop offset="1" stop-color="#b21622"/>
+    </linearGradient>
+  </defs>
+
+  <!-- bóng -->
+  <ellipse cx="128" cy="284" rx="70" ry="9" fill="#3d5593" opacity=".16"/>
+
+  <!-- ba lô -->
+  <rect x="62" y="150" width="40" height="78" rx="16" fill="#6d86c9"/>
+  <rect x="158" y="150" width="40" height="78" rx="16" fill="#6d86c9"/>
+
+  <!-- chân -->
+  <ellipse cx="102" cy="272" rx="24" ry="12" fill="#b21622"/>
+  <ellipse cx="156" cy="272" rx="24" ry="12" fill="#b21622"/>
+
+  <!-- tay trái vẫy -->
+  <path d="M72 168 C44 150 34 122 40 100" fill="none" stroke="#34497f" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="40" cy="98" r="13" fill="#ffb7a3"/>
+
+  <!-- tay phải cầm cờ chỉ đường -->
+  <path d="M188 172 C206 170 214 160 218 146" fill="none" stroke="#34497f" stroke-width="20" stroke-linecap="round"/>
+  <line x1="220" y1="150" x2="220" y2="62" stroke="#8a5a3c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M220 62 L258 76 L220 94 Z" fill="url(#wg-heart)"/>
+  <circle cx="219" cy="146" r="13" fill="#ffb7a3"/>
+
+  <!-- thân -->
+  <path d="M130 62 C186 62 210 108 210 170 C210 236 180 270 130 270 C80 270 50 236 50 170 C50 108 74 62 130 62 Z" fill="url(#wg-body)"/>
+  <!-- bụng -->
+  <path d="M130 158 C166 158 180 190 180 216 C180 246 160 260 130 260 C100 260 80 246 80 216 C80 190 94 158 130 158 Z" fill="#fff6e8"/>
+  <!-- chữ S trên bụng -->
+  <path d="M146 196 C140 186 118 186 116 200 C114 214 146 210 144 226 C142 240 118 240 112 228" fill="none" stroke="#b21622" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- khăn quàng -->
+  <path d="M66 150 C90 168 170 168 194 150 L196 164 C172 184 88 184 64 164 Z" fill="#b21622"/>
+  <path d="M158 170 L176 210 L154 204 L150 174 Z" fill="#b21622"/>
+  <path d="M158 170 L176 210 L166 207 Z" fill="#8f0f1a"/>
+
+  <!-- mặt -->
+  <ellipse cx="102" cy="116" rx="19" ry="21" fill="#fff"/>
+  <ellipse cx="158" cy="116" rx="19" ry="21" fill="#fff"/>
+  <circle cx="106" cy="119" r="10" fill="#1e2a52"/>
+  <circle cx="154" cy="119" r="10" fill="#1e2a52"/>
+  <circle cx="110" cy="114" r="3.6" fill="#fff"/>
+  <circle cx="158" cy="114" r="3.6" fill="#fff"/>
+  <ellipse cx="80" cy="140" rx="10" ry="6" fill="#ffb7a3" opacity=".85"/>
+  <ellipse cx="180" cy="140" rx="10" ry="6" fill="#ffb7a3" opacity=".85"/>
+  <path d="M116 138 Q130 152 144 138" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- trái tim dẫn đường trên đầu -->
+  <path d="M130 64 C128 50 132 42 130 34" fill="none" stroke="#34497f" stroke-width="5" stroke-linecap="round"/>
+  <path d="M130 38 C118 22 100 26 104 12 C107 2 122 2 130 14 C138 2 153 2 156 12 C160 26 142 22 130 38 Z" fill="url(#wg-heart)" transform="translate(0 -2)"/>
+  <circle cx="118" cy="10" r="3" fill="#fff" opacity=".7"/>
+</svg>

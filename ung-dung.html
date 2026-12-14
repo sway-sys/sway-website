@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc học tập – S.way</title>
+<link rel="icon" href="assets/waygo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#3d5593;--navy-dd:#1e2a52;--red:#b21622;--powder:#cfe6ff;--line:#e3e9f5;--coral:#ffb7a3}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;background:#f3f7ff;color:#1f2a44}
+  .bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-bottom:3px solid var(--navy);box-shadow:0 1px 0 var(--red)}
+  .home{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);text-decoration:none;font-size:18px;white-space:nowrap}
+  .home img{width:38px;height:auto}
+  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px;scrollbar-width:thin}
+  .tabs a{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:#1f2a44;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;white-space:nowrap}
+  .tabs a:hover{background:var(--powder)}
+  .tabs a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .act{display:flex;gap:6px;flex:none}
+  .act a,.act button{font:inherit;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;text-decoration:none;white-space:nowrap}
+  .act a.red{background:var(--red);border-color:var(--red);color:#fff}
+  .stage{flex:1;position:relative;min-height:0}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+  .load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none}
+  .load img{width:120px;margin:0 auto 10px;animation:bob 1.6s ease-in-out infinite}
+  .load p{margin:4px 0;font-weight:600;color:var(--navy-dd)}
+  .load small{color:#5b6785}
+  .load.hide{display:none}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @media (max-width:640px){.home span{display:none}.act button{display:none}.bar{padding:6px 8px;gap:6px}}
+  @media (prefers-reduced-motion:reduce){.load img{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="home" href="index.html" title="Về trang chủ S.way"><img src="assets/logo-sway.png" alt=""><span>S.way</span></a>
+  <nav class="tabs" id="tabs" aria-label="Chọn ứng dụng"></nav>
+  <div class="act">
+    <button id="full" type="button">⛶ Toàn màn hình</button>
+    <a id="newtab" class="red" target="_blank" rel="noopener" href="#">Mở tab mới ↗</a>
+  </div>
+</div>
+<div class="stage" id="stage">
+  <div class="load" id="load"><div><img id="wg" src="assets/waygo.svg" alt=""><p id="msg">Waygo đang mở ứng dụng…</p><small>Nếu chờ lâu không thấy, hãy bấm “Mở tab mới”.</small></div></div>
+</div>
+
+<script src="noi-dung.js"></script>
+<script>
+(function () {
+  var D = window.SWAY || {};
+  var q = new URLSearchParams(location.search);
+  var apps = (D.ungDung || []).filter(function (a) { return !a.an; });
+  var games = ((D.game || {}).danhSach || []).filter(function (g) { return !g.an && g.link; });
+  var items = apps.map(function (a) { return { key: 'id=' + encodeURIComponent(a.id), ten: a.bieuTuong + ' ' + a.ten, link: a.link }; })
+    .concat(games.map(function (g) { return { key: 'game=' + encodeURIComponent(g.ma), ten: '🎮 ' + g.ten, link: g.link }; }));
+  var want = q.get('game') ? 'game=' + encodeURIComponent(q.get('game')) : 'id=' + encodeURIComponent(q.get('id') || '');
+  var cur = items.filter(function (i) { return i.key === want; })[0] || items[0];
+  if (D.waygo && D.waygo.hinh) document.getElementById('wg').src = D.waygo.hinh;
+
+  document.getElementById('tabs').innerHTML = items.map(function (i) {
+    return '<a href="ung-dung.html?' + i.key + '"' + (i === cur ? ' class="on" aria-current="page"' : '') + '></a>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs a'), function (a, n) { a.textContent = items[n].ten; });
+
+  if (!cur) { document.getElementById('msg').textContent = 'Chưa có ứng dụng nào trong noi-dung.js.'; return; }
+  document.title = cur.ten.replace(/^\S+\s/, '') + ' – S.way';
+  document.getElementById('newtab').href = cur.link;
+
+  var f = document.createElement('iframe');
+  f.title = cur.ten;
+  f.allow = 'fullscreen; microphone; camera; autoplay; clipboard-write; gamepad';
+  f.setAttribute('allowfullscreen', '');
+  f.addEventListener('load', function () { document.getElementById('load').classList.add('hide'); });
+  f.src = cur.link;
+  document.getElementById('stage').appendChild(f);
+
+  document.getElementById('full').addEventListener('click', function () {
+    var s = document.getElementById('stage');
+    if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen();
+  });
+})();
+</script>
+</body>
+</html>
