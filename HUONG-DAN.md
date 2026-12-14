@@ -13,7 +13,7 @@
 ## Sửa nội dung (chỉ cần `noi-dung.js`)
 
 - **Đổi chữ, học phí, số điện thoại, lịch học**: tìm đúng mục (đã đánh số 1–12 trong file), sửa phần chữ nằm giữa hai dấu nháy `"..."`.
-- **Sắp xếp lại các phần của trang**: đổi thứ tự các dòng trong mục 2 `thuTuMuc`. Xóa một dòng để ẩn phần đó.
+- **Sắp xếp lại thanh tiêu đề và các phần của trang**: sửa mục 2 `thuTuMuc`. Mỗi dòng là một mục trên thanh tiêu đề: `ten` là chữ hiện ra, `gom` là các phần nằm trong mục đó. Đổi vị trí các dòng để sắp lại, thêm `an: true` để ẩn một mục.
 - **Thêm khóa học, đặc trưng, game**: chép một khối `{ ... }`, dán bên dưới, sửa nội dung.
 - **Ẩn tạm một mục**: thêm dòng `an: true,` vào trong khối đó.
 - **Phát hành game mới**: dán link game vào `link: ""` của game đó; nhãn "Sắp ra mắt" tự đổi thành nút "Chơi ngay".

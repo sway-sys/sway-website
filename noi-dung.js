@@ -25,19 +25,21 @@ window.SWAY = {
     gioLamViec: "Thứ 2 – Thứ 7 · 7:00 – 21:00"
   },
 
-  /* ---------- 2. THỨ TỰ CÁC PHẦN TRÊN TRANG CHỦ ----------
-     Đổi vị trí các dòng để sắp xếp lại trang. Xóa một dòng để ẩn phần đó.
-     Các mã dùng được: "dac-trung", "khoa-hoc", "lich-hoc", "hoc-phi",
-     "giam-doc", "goc-hoc-tap", "game", "lien-he"                          */
+  /* ---------- 2. THANH TIÊU ĐỀ VÀ THỨ TỰ CÁC PHẦN ----------
+     Mỗi dòng là một mục trên thanh tiêu đề:
+       ten = chữ hiện trên thanh tiêu đề
+       ma  = tên viết liền không dấu, dùng cho đường dẫn (không trùng nhau)
+       gom = các phần nằm trong mục đó, theo thứ tự từ trên xuống
+     Đổi vị trí các dòng để sắp xếp lại trang. Thêm  an: true  để ẩn một mục.
+     Các phần dùng được trong "gom": "dac-trung", "khoa-hoc", "lich-hoc",
+     "hoc-phi", "lien-he", "giam-doc", "goc-hoc-tap", "game"               */
   thuTuMuc: [
-    "dac-trung",
-    "khoa-hoc",
-    "goc-hoc-tap",
-    "game",
-    "lich-hoc",
-    "hoc-phi",
-    "giam-doc",
-    "lien-he"
+    { ten: "Giới thiệu",       ma: "gioi-thieu", gom: ["dac-trung"] },
+    { ten: "Khóa học",         ma: "khoa-hoc",   gom: ["khoa-hoc"] },
+    { ten: "Lịch học",         ma: "lich-hoc",   gom: ["lich-hoc"] },
+    { ten: "Học phí",          ma: "hoc-phi",    gom: ["hoc-phi"] },
+    { ten: "Liên hệ",          ma: "lien-he",    gom: ["lien-he", "giam-doc"] },
+    { ten: "Nguồn tài nguyên", ma: "tai-nguyen", gom: ["goc-hoc-tap", "game"] }
   ],
 
   /* ---------- 3. PHẦN MỞ ĐẦU (đầu trang chủ) ---------- */

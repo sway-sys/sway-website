@@ -113,7 +113,7 @@
 
   S['lich-hoc'] = function () {
     var L = D.lichHoc || {}, lop = show(L.lop);
-    return '<section class="sec alt" id="lich-hoc"><div class="wrap">' +
+    return '<section class="sec" id="lich-hoc"><div class="wrap">' +
       head('Lịch học', 'Lịch học năm học ' + (T.namHoc || ''), 'Chọn khối lớp để xem ngày và giờ học từng môn.') +
       '<div class="tabs reveal" role="tablist" aria-label="Chọn khối lớp">' + lop.map(function (l, i) {
         return '<button role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + esc(l.lop) + '</button>';
@@ -124,7 +124,7 @@
 
   S['hoc-phi'] = function () {
     var H = D.hocPhi || {};
-    return '<section class="sec" id="hoc-phi"><div class="wrap">' +
+    return '<section class="sec alt" id="hoc-phi"><div class="wrap">' +
       head('Học phí', 'Học phí rõ ràng, tính theo tháng', 'Một mức học phí chung cho các môn, đã gồm tài liệu và tài khoản luyện tập online.') +
       '<div class="grid g2">' + show(H.goi).map(function (p) {
         return '<article class="card price reveal' + (p.noiBat ? ' hot' : '') + '">' + (p.noiBat ? '<span class="badge">Phổ biến nhất</span>' : '') +
@@ -167,9 +167,20 @@
   /* ---------- lắp trang ---------- */
   function build() {
     hero();
-    var order = (D.thuTuMuc || Object.keys(S)).filter(function (id) { return S[id]; });
-    $('#sections').innerHTML = order.map(function (id) { return S[id](); }).join('');
-    $('#nav').innerHTML = order.map(function (id) { return '<a href="#' + id + '">' + NAMES[id] + '</a>'; }).join('');
+    // mỗi mục trên thanh tiêu đề gồm một hay nhiều phần (xem thuTuMuc trong noi-dung.js)
+    var order = (D.thuTuMuc || Object.keys(S)).map(function (m) {
+      if (typeof m === 'string') m = { ten: NAMES[m] || m, ma: m, gom: [m] };
+      return { ten: m.ten, ma: m.ma, an: m.an, gom: (m.gom || []).filter(function (id) { return S[id]; }) };
+    }).filter(function (m) { return !m.an && m.gom.length; });
+    $('#sections').innerHTML = order.map(function (m) {
+      return '<div class="muc" data-muc="' + esc(m.ma) + '">' + m.gom.map(function (id) { return S[id](); }).join('') + '</div>';
+    }).join('');
+    document.querySelectorAll('#sections > .muc').forEach(function (w) {
+      var ma = w.dataset.muc, el = document.getElementById(ma);
+      if (el && el !== w.firstElementChild) el.removeAttribute('id');
+      if (!document.getElementById(ma)) w.id = ma;
+    });
+    $('#nav').innerHTML = order.map(function (m) { return '<a href="#' + esc(m.ma) + '">' + esc(m.ten) + '</a>'; }).join('');
     $('#foot').innerHTML = '<div class="wrap"><div><b style="color:#fff">' + esc(T.ten) + '</b><br>' + esc(T.diaChi) +
       '</div><div class="sl">' + esc(T.khauHieu) + '</div><div>© ' + new Date().getFullYear() + ' S.way · <a href="#top">Về đầu trang ↑</a></div></div>';
 
@@ -207,11 +218,11 @@
       var spy = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (e.isIntersecting) document.querySelectorAll('.nav a').forEach(function (a) {
-            a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id);
+            a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.dataset.muc);
           });
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      document.querySelectorAll('#sections > section').forEach(function (s) { spy.observe(s); });
+      document.querySelectorAll('#sections > .muc').forEach(function (s) { spy.observe(s); });
     } else els.forEach(function (e) { e.classList.add('in'); });
 
     // Wego dẫn đường: nút về góc học tập
