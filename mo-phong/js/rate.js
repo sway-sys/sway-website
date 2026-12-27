@@ -25,11 +25,11 @@ const EXP = [
     why: 'Nhiệt độ cao, các hạt chuyển động nhanh hơn và có năng lượng lớn hơn → số va chạm hiệu quả tăng mạnh → tốc độ tăng. Thường khi tăng 10 °C, tốc độ tăng 2 – 4 lần (hệ số nhiệt độ Van\'t Hoff γ).' },
   { n: 'Diện tích bề mặt', a: 'CaCO₃ dạng khối', b: 'CaCO₃ dạng bột', q: 'Hai bình cùng khối lượng đá vôi, cùng dung dịch HCl 1 M, chỉ khác <b>kích thước hạt chất rắn</b>.', gas: 'CO₂', solid: 'caco3', k: [0.015, 0.1], mic: ['H⁺', '#e0683a', 8, 8, 1, 1],
     eq: 'CaCO<sub>3</sub> + 2HCl → CaCl<sub>2</sub> + CO<sub>2</sub>↑ + H<sub>2</sub>O', kl: 'Tăng diện tích bề mặt → tốc độ phản ứng tăng',
-    look: 'Hạt H⁺ chỉ gặp được CaCO₃ ở đâu? Bình nào có nhiều chỗ để va chạm hơn?',
-    why: 'Chất rắn chỉ phản ứng ở <b>bề mặt tiếp xúc</b>. Nghiền nhỏ làm diện tích bề mặt tăng lên nhiều lần → số va chạm hiệu quả tăng → tốc độ tăng.' },
-  { n: 'Chất xúc tác', a: 'H₂O₂ 3 %', b: 'H₂O₂ 3 % + MnO₂', q: 'Hai bình cùng dung dịch H₂O₂, bình B cho thêm một ít bột <b>MnO₂</b>.', gas: 'O₂', solid: 'cat', k: [0.0012, 0.09], mic: ['H₂O₂', '#2f7fe0', 6, 6, 1, 1],
+    look: 'Hai bình có <b>cùng 36 ô CaCO₃</b> và <b>cùng số H⁺</b>. H⁺ chạm được vào những ô nào? Bình nào có số lần chạm tăng nhanh hơn?',
+    why: 'H⁺ chỉ phản ứng được với CaCO₃ ở <b>bề mặt tiếp xúc</b>; phần nằm sâu bên trong khối đá chưa phản ứng được. Nghiền nhỏ làm diện tích bề mặt tăng lên nhiều lần → số va chạm hiệu quả tăng → tốc độ tăng.' },
+  { n: 'Chất xúc tác', a: 'H₂O₂ 3 %', b: 'H₂O₂ 3 % + MnO₂', q: 'Hai bình cùng dung dịch H₂O₂, riêng <b>bình {F}</b> cho thêm một ít bột <b>MnO₂</b>.', gas: 'O₂', solid: 'cat', k: [0.0012, 0.09], mic: ['H₂O₂', '#2f7fe0', 6, 6, 1, 1],
     eq: '2H<sub>2</sub>O<sub>2</sub> <span style="font-weight:500">(xt MnO<sub>2</sub>)</span> → 2H<sub>2</sub>O + O<sub>2</sub>↑', kl: 'Chất xúc tác làm tốc độ phản ứng tăng',
-    look: 'Sau phản ứng, lượng MnO₂ ở đáy bình B có thay đổi không?',
+    look: 'H₂O₂ biến đổi thành H₂O và O₂ ở <b>chỗ nào</b>? Các hạt MnO₂ có bị mất đi không?',
     why: 'Chất xúc tác làm <b>giảm năng lượng hoạt hóa</b> nên nhiều va chạm trở thành va chạm hiệu quả hơn → tốc độ tăng. Chất xúc tác <b>không bị tiêu hao</b>: sau phản ứng MnO₂ vẫn còn nguyên.' },
 ];
 const OPTP = ['Bình A', 'Bình B', 'Như nhau'];
@@ -39,9 +39,12 @@ Lab.register({
   build(ctx) {
     const root = ctx.root, P = ctx.panel, hud = ctx.hud;
     const S = EXP.map(() => ({ pred: null, run: false, done: false, expl: false }));
+    /* đáp án đúng nằm ở bình A trong hai thí nghiệm, ở bình B trong hai thí nghiệm còn lại; thứ tự xáo mỗi lần mở trang hoặc làm lại */
+    let SW = []; const shuffle = () => { SW = [0, 0, 1, 1]; for (let k = 3; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [SW[k], SW[j]] = [SW[j], SW[k]]; } }; shuffle();
+    const kd = i => i ^ SW[cur], win = k => SW[k] ? 0 : 1, nmF = k => win(k) ? 'B' : 'A', fill = (k, x) => x.replace(/\{F\}/g, nmF(k));   // kd(i) = 1: bình phản ứng nhanh hơn
     let cur = 0, micro = false, t = 0, running = false, gT = 0;
     const VM = 60, TMAX = 80, SPEED = 5, FX = 2.8, CX = 3.0, PY = 0.39;
-    const vol = (i, tt) => VM * (1 - Math.exp(-EXP[cur].k[i] * tt));
+    const vol = (i, tt) => VM * (1 - Math.exp(-EXP[cur].k[kd(i)] * tt));
     const dark = Lab.mat.matte(0x1f2740, 0.6), grey = Lab.mat.metal(0xaab2c0, 0.45);
     const bubGeo = new T.SphereGeometry(0.07, 10, 8), bubMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false });
     /* hai bình tam giác, mỗi bình nối với một ống đo thể tích khí có pit-tông */
@@ -88,8 +91,79 @@ Lab.register({
     const take = f => { const fr = f.sl.filter(s => !s.used), s = fr[Math.floor(Math.random() * fr.length)]; s.used = true; return s; };
     const spot = s => V(s.x + rnd(-0.03, 0.03), s.y + rnd(-0.05, 0.05), rnd(-0.25, 0.25));
     function fillMic() {
+      if (lensOn()) { F.forEach(f => { Lab.clearGroup(f.mic); f.ps = []; }); lensReset(); return; }
       const m = EXP[cur].mic, wide = m[0].length > 2;
-      F.forEach((f, i) => { Lab.clearGroup(f.mic); f.ps = []; f.sl = slots(wide ? 0.62 : 0.46); for (let k = 0; k < Math.min(m[2 + i], f.sl.length - 2); k++) { const sp = Lab.ionSprite(m[0], m[1], wide ? 0.42 : 0.32); f.mic.add(sp); const s = take(f), a = spot(s); sp.position.copy(a); f.ps.push({ sp, s, a, b: null, t: 1, dur: rnd(1.6, 2.6) / m[4 + i] }); } });
+      F.forEach((f, i) => { Lab.clearGroup(f.mic); f.ps = []; f.sl = slots(wide ? 0.62 : 0.46); for (let k = 0; k < Math.min(m[2 + kd(i)], f.sl.length - 2); k++) { const sp = Lab.ionSprite(m[0], m[1], wide ? 0.42 : 0.32); f.mic.add(sp); const s = take(f), a = spot(s); sp.position.copy(a); f.ps.push({ sp, s, a, b: null, t: 1, dur: rnd(1.6, 2.6) / m[4 + kd(i)] }); } });
+    }
+    /* ===== kính phóng to bề mặt chất rắn (thí nghiệm diện tích bề mặt và chất xúc tác) =====
+       tọa độ trong kính: bán kính 1; u = cạnh một ô CaCO₃. Cả hai bình luôn có cùng số ô và cùng số hạt. */
+    const lensOn = () => EXP[cur].solid === 'caco3' || EXP[cur].solid === 'cat';
+    const LW = 720, LH = 850, LR = 335, LX = 360, LY = 345, U = 0.14, NP = 14; let IR = 0.078;
+    const spr = (t, c) => Lab.ionSprite(t, c, 1).material.map.image, IM = { h: spr('H⁺', '#e0683a'), p: spr('H₂O₂', '#2f7fe0'), w: spr('H₂O', '#1f9d8b'), o: spr('O₂', '#d23b48') };
+    const LN = F.map(f => {
+      const c = document.createElement('canvas'); c.width = LW; c.height = LH;
+      const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); sp.renderOrder = 20; sp.visible = false; root.add(sp);
+      return { x: c.getContext('2d'), tex, sp, sg: f.sg, bl: [], ps: [], fx: [], n: 0, odd: 0 };
+    });
+    function lensReset() {
+      const cat = EXP[cur].solid === 'cat'; IR = cat ? 0.1 : 0.078;
+      LN.forEach((L, i) => {
+        const j = kd(i); L.n = L.odd = 0; L.fx = []; L.bl = []; L.ps = []; L.cat = cat; L.j = j;
+        if (!cat && !j) L.bl.push({ x: -3 * U, y: -3 * U, m: 6 });                                   // một khối 6 × 6 = 36 ô
+        else if (!cat) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) L.bl.push({ x: a * 0.47 - U + rnd(-0.012, 0.012), y: b * 0.47 - U + rnd(-0.012, 0.012), m: 2 });   // 9 mảnh 2 × 2 = 36 ô
+        else if (j) [[-0.42, 0.42], [0.12, 0.56], [0.5, 0.2]].forEach(([x, y]) => L.bl.push({ x: x - U, y: y - U, m: 2 }));
+        for (let k = 0, g = 0; k < NP && g < 4000; g++) {
+          const a = rnd(0, 6.28), d = Math.sqrt(Math.random()) * 0.88, x = Math.cos(a) * d, y = Math.sin(a) * d;
+          if (L.bl.some(b => hit(b, x, y)) || (g < 3000 && L.ps.some(p => Math.hypot(p.x - x, p.y - y) < IR * 2))) continue;
+          const v = rnd(0, 6.28); L.ps.push({ x, y, vx: Math.cos(v) * 0.42, vy: Math.sin(v) * 0.42, t: cat ? 'p' : 'h' }); k++;
+        }
+      });
+    }
+    const hit = (b, x, y) => { const w = b.m * U, qx = clamp(x, b.x, b.x + w), qy = clamp(y, b.y, b.y + w); return Math.hypot(x - qx, y - qy) < IR ? { qx, qy } : null; };
+    function lensStep(L, d) {
+      if (L.cat && !L.j && Math.random() < d * 0.07) { const p = L.ps.find(q => q.t === 'p'); if (p) { p.t = 'w'; L.n++; if (++L.odd % 2 === 0) L.nw = { x: p.x, y: p.y, vx: 0, vy: 0, t: 'o', a: 1 }; } }   // không xúc tác: vẫn phân hủy nhưng rất chậm
+      for (const p of L.ps) {
+        if (p.t === 'o') { p.y -= d * 0.5; p.a = Math.min(1, (p.y + 0.98) / 0.2); continue; }        // khí O₂ thoát lên
+        p.x += p.vx * d; p.y += p.vy * d;
+        const r = Math.hypot(p.x, p.y), lim = 0.97 - IR; if (r > lim) { const nx = p.x / r, ny = p.y / r, vn = p.vx * nx + p.vy * ny; p.x = nx * lim; p.y = ny * lim; if (vn > 0) { const a = Math.atan2(-ny, -nx) + rnd(-1.1, 1.1); p.vx = Math.cos(a) * 0.42; p.vy = Math.sin(a) * 0.42; } }
+        for (const b of L.bl) {
+          const q = hit(b, p.x, p.y); if (!q) continue;
+          let nx = p.x - q.qx, ny = p.y - q.qy, l = Math.hypot(nx, ny); if (l < 1e-5) { nx = p.x - (b.x + b.m * U / 2); ny = p.y - (b.y + b.m * U / 2); l = Math.hypot(nx, ny) || 1; } nx /= l; ny /= l;
+          p.x = q.qx + nx * (IR + 0.001); p.y = q.qy + ny * (IR + 0.001);
+          const vn = p.vx * nx + p.vy * ny; if (vn >= 0) continue;
+          const a = Math.atan2(p.vy - 2 * vn * ny, p.vx - 2 * vn * nx) + rnd(-0.3, 0.3); p.vx = Math.cos(a) * 0.42; p.vy = Math.sin(a) * 0.42;
+          if (L.cat) { if (p.t !== 'p' || Math.random() < 0.35) continue; p.t = 'w'; L.n++; if (++L.odd % 2 === 0) L.nw = { x: p.x, y: p.y, vx: 0, vy: 0, t: 'o', a: 1 }; } else L.n++;
+          L.fx.push({ x: q.qx, y: q.qy, l: 1 });
+        }
+      }
+      if (L.nw) { L.ps.push(L.nw); L.nw = null; }
+      for (let a = 0; a < L.ps.length; a++) for (let b = a + 1; b < L.ps.length; b++) {                // hai hạt gặp nhau thì bật ra
+        const p = L.ps[a], q = L.ps[b]; if (p.t === 'o' || q.t === 'o') continue; const dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy); if (l > IR * 2 || l < 1e-5) continue;
+        if ((q.vx - p.vx) * dx + (q.vy - p.vy) * dy < 0) { [p.vx, q.vx] = [q.vx, p.vx]; [p.vy, q.vy] = [q.vy, p.vy]; }
+      }
+      L.ps = L.ps.filter(p => p.t !== 'o' || p.a > 0); L.fx.forEach(e => e.l -= d * 2.2); L.fx = L.fx.filter(e => e.l > 0);
+    }
+    function lensDraw(L) {
+      const x = L.x, X = v => LX + v * LR, Y = v => LY + v * LR, ff = '"Be Vietnam Pro","Segoe UI",sans-serif'; x.clearRect(0, 0, LW, LH);
+      x.save(); x.beginPath(); x.arc(LX, LY, LR, 0, 7); x.clip(); x.fillStyle = '#17305e'; x.fillRect(0, 0, LW, LH);
+      for (const b of L.bl) {
+        const w = U * LR;
+        for (let r = 0; r < b.m; r++) for (let c = 0; c < b.m; c++) {
+          const edge = !r || !c || r === b.m - 1 || c === b.m - 1;
+          x.fillStyle = L.cat ? '#33363f' : edge ? '#fff3cf' : '#8f9099'; x.strokeStyle = L.cat ? '#666b7a' : '#6d6656'; x.lineWidth = 2; x.fillRect(X(b.x) + c * w, Y(b.y) + r * w, w, w); x.strokeRect(X(b.x) + c * w, Y(b.y) + r * w, w, w);
+        }
+        x.strokeStyle = L.cat ? '#c9cede' : '#ffb21e'; x.lineWidth = 6; x.strokeRect(X(b.x), Y(b.y), w * b.m, w * b.m);
+        if (L.cat) { x.fillStyle = '#fff'; x.font = '800 32px ' + ff; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MnO₂', X(b.x) + w, Y(b.y) + w); }
+      }
+      for (const e of L.fx) { const g = x.createRadialGradient(X(e.x), Y(e.y), 2, X(e.x), Y(e.y), 46); g.addColorStop(0, `rgba(255,240,120,${e.l})`); g.addColorStop(1, 'rgba(255,150,30,0)'); x.fillStyle = g; x.beginPath(); x.arc(X(e.x), Y(e.y), 46, 0, 7); x.fill(); }
+      const d = IR * LR * 2.12; for (const p of L.ps) { x.globalAlpha = p.t === 'o' ? Math.max(0, p.a) : 1; x.drawImage(IM[p.t], X(p.x) - d / 2, Y(p.y) - d / 2, d, d); } x.globalAlpha = 1;
+      x.restore(); x.strokeStyle = '#fff'; x.lineWidth = 12; x.beginPath(); x.arc(LX, LY, LR, 0, 7); x.stroke();
+      const cap = L.cat ? `Đã phân hủy: ${L.n}/${NP} H₂O₂` : `H⁺ chạm CaCO₃: ${L.n} lần`;
+      x.fillStyle = 'rgba(255,255,255,.96)'; x.beginPath(); x.roundRect(35, 715, LW - 70, 92, 46); x.fill(); x.fillStyle = '#1f2a55'; x.font = '800 46px ' + ff; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(cap, LW / 2, 763); L.tex.needsUpdate = true;
+    }
+    function lensUpdate(dt) {
+      const k = lensOn() ? smooth(camK) : 0, w = 5.55 * Math.max(0.02, k);
+      LN.forEach(L => { L.sp.visible = k > 0.01; if (!L.sp.visible) return; L.sp.scale.set(w, w * LH / LW, 1); L.sp.position.set(L.sg * FX, 0.3 + 2.35 * k, 0); if (micro && k > 0.9) for (let r = Math.min(dt, 0.1); r > 0; r -= 0.02) lensStep(L, Math.min(r, 0.02)); lensDraw(L); });
     }
     ctx.view([0, 5.6, 22], [0, 2.7, 0], { max: 70 });
     const CAM = [[V(0, 5.6, 22), V(0, 2.7, 0)], [V(0, 4.4, 16.5), V(0, 2.5, 0)]]; CAM.forEach(c => c[0].sub(c[1]).multiplyScalar(Lab.fit()).add(c[1])); let camK = 0, camT = 0, camMove = false;
@@ -117,7 +191,7 @@ Lab.register({
     const kv = ui.kv(P, [['Thời gian t', 't'], ['V khí bình A', 'a'], ['V khí bình B', 'b'], ['Tốc độ trung bình bình A', 'va'], ['Tốc độ trung bình bình B', 'vb']]);
     ui.note(P, 'Tốc độ trung bình tính theo thể tích khí: <b>v̄ = ΔV / Δt</b> (mL/s). Đường nào trên đồ thị <b>dốc hơn</b> thì phản ứng nhanh hơn.');
     ui.h3(P, 'Bảng ghi kết quả'); const tb = h('div'); P.append(tb);
-    ui.btn(ui.row(P), '↺ Làm lại từ đầu', () => { S.forEach(s => Object.assign(s, { pred: null, run: false, done: false, expl: false })); micro = false; zoom(0); pick(0); });
+    ui.btn(ui.row(P), '↺ Làm lại từ đầu', () => { S.forEach(s => Object.assign(s, { pred: null, run: false, done: false, expl: false })); micro = false; zoom(0); shuffle(); pick(0); });
     const dt0 = h('details', null, h('summary', { style: 'cursor:pointer;font-weight:700;color:#c8202f;font-size:12.5px;margin:12px 0 6px', html: 'Kết luận (mở sau khi học sinh đã tự rút ra)' })); P.append(dt0);
     ui.eq(dt0, 'Tốc độ phản ứng <b>tăng</b> khi: tăng <b>nồng độ</b>, tăng <b>nhiệt độ</b>, tăng <b>diện tích bề mặt</b> chất rắn, có <b>chất xúc tác</b>.');
     ui.eq(dt0, 'Với phản ứng có <b>chất khí</b>: tăng <b>áp suất</b> (nén khí) làm nồng độ khí tăng → tốc độ tăng. Xem mô phỏng “Mô hình va chạm”.', true);
@@ -127,7 +201,7 @@ Lab.register({
       EXP.forEach((e, k) => list.append(h('button', { class: 'btn' + (k === cur ? ' on' : ''), style: 'display:flex;justify-content:space-between;gap:8px;width:100%;margin:3px 0;text-align:left', onclick: () => pick(k), html: `<span>${k + 1}. ${e.n}</span><span style="font-weight:500;opacity:.85">${S[k].done ? '✓ đã làm' : S[k].pred !== null ? 'đã dự đoán' : 'chưa làm'}</span>` })));
       const cs = 'padding:5px 4px;border:1px solid #dfe4f1;';
       tb.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12.3px"><tr>${['Yếu tố', 'Nhanh hơn', 'Kết luận'].map(x => `<th style="${cs}background:#eaeefa;text-align:left">${x}</th>`).join('')}</tr>` +
-        EXP.map((e, k) => `<tr><td style="${cs}">${e.n}</td><td style="${cs}font-weight:700;color:#c8202f">${S[k].done ? 'Bình B' : ''}</td><td style="${cs}">${S[k].expl ? e.kl.replace(' → tốc độ phản ứng tăng', ' → tăng').replace('Chất xúc tác làm tốc độ phản ứng tăng', 'Có xúc tác → tăng') : ''}</td></tr>`).join('') + '</table>';
+        EXP.map((e, k) => `<tr><td style="${cs}">${e.n}</td><td style="${cs}font-weight:700;color:#c8202f">${S[k].done ? `Bình ${nmF(k)}<br><span style="font-weight:500">${EXP[k].b}</span>` : ''}</td><td style="${cs}">${S[k].expl ? e.kl.replace(' → tốc độ phản ứng tăng', ' → tăng').replace('Chất xúc tác làm tốc độ phản ứng tăng', 'Có xúc tác → tăng') : ''}</td></tr>`).join('') + '</table>';
     }
     /* khung dẫn dắt */
     function paintHud() {
@@ -135,15 +209,15 @@ Lab.register({
       const B = (label, fn, cls) => row.append(h('button', { class: 'btn ' + (cls || ''), style: big, html: label, onclick: () => { fn(); paintHud(); paintPanel(); } }));
       const chips = h('div', { class: 'chips', style: 'align-items:center' });
       EXP.forEach((x, k) => chips.append(h('button', { class: k === cur ? 'on' : S[k].done ? 'done' : '', html: (S[k].done ? '✓ ' : '') + x.n, onclick: () => pick(k) })));
-      chips.append(h('button', { style: 'margin-left:auto;font-size:12.5px;padding:5px 12px;' + (micro ? 'background:#c8202f;border-color:#c8202f;color:#fff' : 'color:#c8202f;border-color:#c8202f'), html: '🔬 Các hạt: ' + (micro ? 'đang hiện' : 'đang ẩn'), onclick: () => { micro = !micro; zoom(micro ? 1 : 0); paintHud(); } }));
+      chips.append(h('button', { style: 'margin-left:auto;font-size:12.5px;padding:5px 12px;' + (micro ? 'background:#c8202f;border-color:#c8202f;color:#fff' : 'color:#c8202f;border-color:#c8202f'), html: '🔬 Các hạt: ' + (micro ? 'đang hiện' : 'đang ẩn'), onclick: () => { micro = !micro; if (micro && lensOn()) lensReset(); zoom(micro ? 1 : 0); paintHud(); } }));
       const start = () => { s.run = true; s.done = false; t = 0; running = true; };
       let tt, html;
-      if (s.pred === null) { tt = 'Bước 1 · Dự đoán'; html = `${e.q} Theo em, bình nào thoát khí <b>nhanh hơn</b>?`; OPTP.forEach((o, i) => B(o, () => s.pred = i)); }
+      if (s.pred === null) { tt = 'Bước 1 · Dự đoán'; html = `${fill(cur, e.q)} Theo em, bình nào thoát khí <b>nhanh hơn</b>?`; OPTP.forEach((o, i) => B(o, () => s.pred = i)); }
       else if (!s.run) { tt = 'Bước 2 · Kiểm chứng'; html = `Dự đoán của lớp: <b>${OPTP[s.pred]}</b>. Cho chất rắn vào hai bình cùng lúc và theo dõi thể tích khí ${e.gas}.`; B('▶ Bắt đầu phản ứng', start, 'pri'); B('Đổi dự đoán', () => s.pred = null); }
       else if (!s.done) { tt = 'Bước 2 · Đang phản ứng…'; html = 'Quan sát bọt khí, pit-tông và đồ thị. Đường của bình nào <b>dốc hơn</b>?'; }
       else if (!s.expl) {
-        tt = 'Kết quả: bình B phản ứng nhanh hơn'; html = (s.pred === 1 ? '✅ Dự đoán <b>đúng</b>.' : `❌ Dự đoán <b>chưa đúng</b> (lớp chọn: ${OPTP[s.pred].toLowerCase()}).`) + ' ' + (micro ? e.look : 'Vì sao lại như vậy?');
-        if (!micro) B('🔬 Bước 3 · Xem các hạt', () => { micro = true; zoom(1); }, 'pri'); B('💡 Hiện giải thích', () => s.expl = true, micro ? 'pri' : ''); B('↺ Chạy lại', start);
+        tt = `Kết quả: bình ${nmF(cur)} phản ứng nhanh hơn`; html = (s.pred === win(cur) ? '✅ Dự đoán <b>đúng</b>.' : `❌ Dự đoán <b>chưa đúng</b> (lớp chọn: ${OPTP[s.pred].toLowerCase()}).`) + ' ' + (micro ? e.look : 'Vì sao lại như vậy?');
+        if (!micro) B(lensOn() ? '🔬 Bước 3 · Phóng to bề mặt' : '🔬 Bước 3 · Xem các hạt', () => { micro = true; if (lensOn()) lensReset(); zoom(1); }, 'pri'); else if (lensOn()) B('↺ Đếm lại từ đầu', lensReset); B('💡 Hiện giải thích', () => s.expl = true, micro ? 'pri' : ''); B('↺ Chạy lại', start);
       } else { tt = e.kl; html = e.why + `<br><b>${e.eq}</b>`; const nx = S.findIndex(x => !x.done); if (nx >= 0) B('Thí nghiệm tiếp theo ▶', () => pick(nx, true), 'pri'); else html += '<br>Đã làm đủ 4 thí nghiệm: hãy nêu các yếu tố ảnh hưởng đến tốc độ phản ứng.'; }
       hud.classList.add('on'); hud.innerHTML = '';
       hud.append(chips, h('div', { style: 'display:flex;gap:12px;align-items:flex-start' }, h('div', { style: 'flex:1;min-width:0' }, h('div', { class: 'stepinfo' }, h('b', { html: tt }), h('p', { html })), row), cv));
@@ -152,7 +226,7 @@ Lab.register({
     function pick(k, quiet) {
       cur = k; const e = EXP[k], s = S[k]; if (s.run && !s.done) s.run = false;
       running = false; t = s.done ? TMAX : 0;
-      F.forEach((f, i) => { mkSolid(e.solid, i, f.solid); f.lb.el.textContent = `Bình ${i ? 'B' : 'A'}: ${i ? e.b : e.a}`; f.plate.visible = !!e.heat; f.g.position.y = e.heat ? PY : 0; f.hot.emissiveIntensity = e.heat && i ? 1.6 : 0; });
+      F.forEach((f, i) => { mkSolid(e.solid, kd(i), f.solid); f.lb.el.textContent = `Bình ${i ? 'B' : 'A'}: ${kd(i) ? e.b : e.a}`; f.plate.visible = !!e.heat; f.g.position.y = e.heat ? PY : 0; f.hot.emissiveIntensity = e.heat && kd(i) ? 1.6 : 0; });
       fillMic(); if (!quiet) { paintHud(); paintPanel(); }
     }
     pick(0);
@@ -164,7 +238,7 @@ Lab.register({
         gT += dtt; if (gT > 0.12) { gT = 0; if (running) graph(); }
         const fm = n => n.toFixed(n < 10 ? 1 : 0).replace('.', ',');
         F.forEach((f, i) => {
-          const v = s.run ? vol(i, t) : 0, py = 0.62 + v / VM * 4.1, rate = s.run && running ? clamp(e.k[i] * Math.exp(-e.k[i] * t) / 0.06) : 0;
+          const v = s.run ? vol(i, t) : 0, py = 0.62 + v / VM * 4.1, rate = s.run && running ? clamp(e.k[kd(i)] * Math.exp(-e.k[kd(i)] * t) / 0.06) : 0;
           f.pis.position.y = py; f.gas.scale.y = Math.max(0.01, py - 0.37); f.gas.position.y = 0.3 + (py - 0.3) / 2;
           f.lbV.el.textContent = `V = ${fm(v)} mL`;
           const onDish = e.solid === 'caco3' || e.solid === 'cat';   // chỉ thí nghiệm bề mặt và xúc tác mới bày chất rắn ra đĩa
@@ -180,6 +254,7 @@ Lab.register({
         });
         kv.t.textContent = s.run ? Math.round(t) + ' s' : '–';
         if (camMove) { camK += clamp(camT - camK, -dtt * 1.4, dtt * 1.4); const k = smooth(camK); ctx.camera.position.lerpVectors(CAM[0][0], CAM[1][0], k); ctx.controls.target.lerpVectors(CAM[0][1], CAM[1][1], k); if (camK === camT) camMove = false; }
+        lensUpdate(dtt);
       },
     };
   },
