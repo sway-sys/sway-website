@@ -90,7 +90,7 @@
   S['goc-hoc-tap'] = function () {
     return '<section class="sec" id="goc-hoc-tap"><div class="wrap">' +
       head('Góc học tập', 'Học sinh và giáo viên truy cập tại đây', 'Các ứng dụng của S.way mở ngay bên trong website. Nếu ứng dụng không hiện, bấm “Mở tab mới”.') +
-      '<div class="grid g3">' + show(D.ungDung).map(function (a) {
+      '<div class="grid ' + (show(D.ungDung).length % 3 === 1 ? 'g2' : 'g3') + '">' + show(D.ungDung).map(function (a) {
         return '<article class="card app reveal m-' + esc(a.mau || 'xanh') + '"><div class="ico">' + esc(a.bieuTuong) +
           '</div><div class="who">' + esc(a.doiTuong) + '</div><h3>' + esc(a.ten) + '</h3><p>' + esc(a.moTa) + '</p>' +
           '<div class="row"><a class="btn btn-navy btn-sm" href="' + esc(appUrl(a)) + '"' + (a.nhung ? '' : ' target="_blank" rel="noopener"') + '>Mở ứng dụng</a>' +

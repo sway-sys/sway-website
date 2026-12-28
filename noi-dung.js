@@ -291,6 +291,16 @@ window.SWAY = {
       mau: "do"
     },
     {
+      id: "teaching-tools",
+      ten: "S.way Teaching Tools",
+      bieuTuong: "📽️",
+      doiTuong: "Dành cho giáo viên",
+      moTa: "Công cụ trên lớp: khảo bài bằng bảng con, trình chiếu câu hỏi, gọi tên ngẫu nhiên, trò chơi và phiếu từ vựng.",
+      link: "https://script.google.com/macros/s/AKfycbxWvkKvE3d88k9asbqRwaGs-X3MaH_CCyu8ej1crRfckyTNsmws4ULfGtL8mcpyb1E/exec",
+      nhung: true,
+      mau: "cam"
+    },
+    {
       id: "mo-phong",
       ten: "S.way 3D Lab – Mô phỏng",
       bieuTuong: "🧪",
