@@ -360,7 +360,7 @@ window.SWAY = {
         mon: "Hóa 11",
         chuDe: "Cân bằng hóa học · Tốc độ phản ứng",
         moTa: "Nhà máy ammonia gặp sự cố. Cả đội phải chỉnh nhiệt độ, áp suất, xúc tác để cứu sản lượng.",
-        link: "",
+        link: "https://sway-pressure-point.netlify.app",
         bieuTuong: "🏭"
       },
       {
