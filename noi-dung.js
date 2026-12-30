@@ -358,8 +358,8 @@ window.SWAY = {
         ma: "RPG-H11-003",
         ten: "Pressure Point",
         mon: "Hóa 11",
-        chuDe: "Cân bằng hóa học · Tốc độ phản ứng",
-        moTa: "Nhà máy ammonia gặp sự cố. Cả đội phải chỉnh nhiệt độ, áp suất, xúc tác để cứu sản lượng.",
+        chuDe: "Tốc độ phản ứng · Cân bằng hóa học · pH",
+        moTa: "Báo động đêm ở nhà máy ammonia: áp suất lò tăng từng phút. Cùng cả đội dùng kiến thức hóa học để hạ áp trước khi lò phát nổ.",
         link: "https://sway-pressure-point.netlify.app",
         bieuTuong: "🏭"
       },
