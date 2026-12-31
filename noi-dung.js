@@ -340,7 +340,7 @@ window.SWAY = {
         ma: "RPG-H10-001",
         ten: "The Lost Table",
         mon: "Hóa 10",
-        chuDe: "Bảng tuần hoàn",
+        chuDe: "Nguyên tử và bảng tuần hoàn",
         moTa: "Bảng tuần hoàn bị xáo trộn. Dựa vào cấu hình electron và xu hướng biến đổi để xếp lại từng ô.",
         link: "https://sway-lost-table.netlify.app",
         bieuTuong: "🧩"
