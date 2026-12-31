@@ -333,7 +333,7 @@ window.SWAY = {
         mon: "KHTN 9",
         chuDe: "Kim loại",
         moTa: "Bị khóa trong phòng thí nghiệm của trường, bạn có 45 phút để thoát ra bằng kiến thức về kim loại.",
-        link: "",
+        link: "https://sway-locked-lab.netlify.app",
         bieuTuong: "🔐"
       },
       {
