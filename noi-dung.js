@@ -319,15 +319,6 @@ window.SWAY = {
     gioiThieu: "Mỗi game là một câu chuyện trọn vẹn chơi trong một buổi học, trên máy tính hoặc điện thoại. Muốn đi tiếp, người chơi phải dùng đúng kiến thức của bài.",
     danhSach: [
       {
-        ma: "RPG-H11-001",
-        ten: "The Unknown Compound",
-        mon: "Hóa 11",
-        chuDe: "Xác định công thức hợp chất hữu cơ",
-        moTa: "Một mẫu chất lạ xuất hiện trong phòng nghiên cứu. Tinh chế, đọc phổ IR, phổ khối và tìm ra công thức phân tử.",
-        link: "https://sway-unknown-compound.netlify.app",
-        bieuTuong: "🧫"
-      },
-      {
         ma: "RPG-K9-001",
         ten: "The Locked Lab",
         mon: "KHTN 9",
@@ -337,13 +328,13 @@ window.SWAY = {
         bieuTuong: "🔐"
       },
       {
-        ma: "RPG-H11-002",
-        ten: "The Festival Case",
-        mon: "Hóa 11",
-        chuDe: "Từ alcohol đến carboxylic acid",
-        moTa: "Một vụ ngộ độc sau lễ hội. Lần theo manh mối để hiểu vì sao methanol nguy hiểm.",
-        link: "https://sway-festival-case.netlify.app",
-        bieuTuong: "🕵️"
+        ma: "RPG-K9-002",
+        ten: "Blackout",
+        mon: "KHTN 9",
+        chuDe: "Điện",
+        moTa: "Cả khu phố mất điện. Cùng ba Dũng dò mạch, tính toán và thắp sáng lại từng căn nhà.",
+        link: "",
+        bieuTuong: "🔦"
       },
       {
         ma: "RPG-H10-001",
@@ -353,24 +344,6 @@ window.SWAY = {
         moTa: "Bảng tuần hoàn bị xáo trộn. Dựa vào cấu hình electron và xu hướng biến đổi để xếp lại từng ô.",
         link: "",
         bieuTuong: "🧩"
-      },
-      {
-        ma: "RPG-H11-003",
-        ten: "Pressure Point",
-        mon: "Hóa 11",
-        chuDe: "Tốc độ phản ứng · Cân bằng hóa học · pH",
-        moTa: "Báo động đêm ở nhà máy ammonia: áp suất lò tăng từng phút. Cùng cả đội dùng kiến thức hóa học để hạ áp trước khi lò phát nổ.",
-        link: "https://sway-pressure-point.netlify.app",
-        bieuTuong: "🏭"
-      },
-      {
-        ma: "RPG-K9-002",
-        ten: "Blackout",
-        mon: "KHTN 9",
-        chuDe: "Điện",
-        moTa: "Cả khu phố mất điện. Cùng ba Dũng dò mạch, tính toán và thắp sáng lại từng căn nhà.",
-        link: "",
-        bieuTuong: "🔦"
       },
       {
         ma: "RPG-H10-002",
@@ -389,6 +362,33 @@ window.SWAY = {
         moTa: "Trạm cứu hộ giữa bão tuyết. Tính năng lượng phản ứng để giữ ấm và đưa mọi người về an toàn.",
         link: "",
         bieuTuong: "❄️"
+      },
+      {
+        ma: "RPG-H11-001",
+        ten: "The Unknown Compound",
+        mon: "Hóa 11",
+        chuDe: "Xác định công thức hợp chất hữu cơ",
+        moTa: "Một mẫu chất lạ xuất hiện trong phòng nghiên cứu. Tinh chế, đọc phổ IR, phổ khối và tìm ra công thức phân tử.",
+        link: "https://sway-unknown-compound.netlify.app",
+        bieuTuong: "🧫"
+      },
+      {
+        ma: "RPG-H11-002",
+        ten: "The Festival Case",
+        mon: "Hóa 11",
+        chuDe: "Từ alcohol đến carboxylic acid",
+        moTa: "Một vụ ngộ độc sau lễ hội. Lần theo manh mối để hiểu vì sao methanol nguy hiểm.",
+        link: "https://sway-festival-case.netlify.app",
+        bieuTuong: "🕵️"
+      },
+      {
+        ma: "RPG-H11-003",
+        ten: "Pressure Point",
+        mon: "Hóa 11",
+        chuDe: "Tốc độ phản ứng · Cân bằng hóa học · pH",
+        moTa: "Báo động đêm ở nhà máy ammonia: áp suất lò tăng từng phút. Cùng cả đội dùng kiến thức hóa học để hạ áp trước khi lò phát nổ.",
+        link: "https://sway-pressure-point.netlify.app",
+        bieuTuong: "🏭"
       }
     ]
   },
