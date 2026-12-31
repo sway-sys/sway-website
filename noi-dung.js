@@ -340,9 +340,9 @@ window.SWAY = {
         ma: "RPG-H11-002",
         ten: "The Festival Case",
         mon: "Hóa 11",
-        chuDe: "Alcohol",
+        chuDe: "Từ alcohol đến carboxylic acid",
         moTa: "Một vụ ngộ độc sau lễ hội. Lần theo manh mối để hiểu vì sao methanol nguy hiểm.",
-        link: "",
+        link: "https://sway-festival-case.netlify.app",
         bieuTuong: "🕵️"
       },
       {
