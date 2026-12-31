@@ -342,7 +342,7 @@ window.SWAY = {
         mon: "Hóa 10",
         chuDe: "Bảng tuần hoàn",
         moTa: "Bảng tuần hoàn bị xáo trộn. Dựa vào cấu hình electron và xu hướng biến đổi để xếp lại từng ô.",
-        link: "",
+        link: "https://sway-lost-table.netlify.app",
         bieuTuong: "🧩"
       },
       {
