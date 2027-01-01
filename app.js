@@ -188,7 +188,13 @@
     var lop = show((D.lichHoc || {}).lop), body = $('#lich-body');
     function fill(i) {
       body.innerHTML = (lop[i].mon || []).map(function (m) {
-        return '<tr><td>' + esc(m[0]) + '</td><td>' + esc(m[1]) + '</td><td>' + esc(m[2]) + '</td></tr>';
+        // m = [môn, ngày, giờ, ngày, giờ, ...]: mỗi cặp ngày, giờ là một dòng
+        var n = Math.max(1, Math.floor((m.length - 1) / 2)), h = '';
+        for (var k = 0; k < n; k++) {
+          h += '<tr' + (k ? ' class="tiep"' : '') + '>' + (k ? '' : '<td class="mon" rowspan="' + n + '">' + esc(m[0]) + '</td>') +
+            '<td>' + esc(m[1 + 2 * k]) + '</td><td>' + esc(m[2 + 2 * k]) + '</td></tr>';
+        }
+        return h;
       }).join('');
     }
     if (body && lop.length) {
