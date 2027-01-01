@@ -255,12 +255,11 @@ window.SWAY = {
      chép ảnh vào thư mục assets rồi ghi  anh: "assets/giam-doc.jpg"     */
   giamDoc: {
     ten: "Giang Nguyễn Thúy Hằng",
-    chucDanh: "Giám đốc Trung tâm S.way · Giáo viên Hóa học",
+    chucDanh: "Giám đốc Trung tâm S.way",
     anh: "",
     loiNgo: "Tôi tin rằng học sinh nào cũng học được, chỉ là mỗi bạn cần một con đường khác nhau. Ở S.way, thầy cô tìm con đường đó cùng các bạn: kiên nhẫn với chỗ chưa hiểu, nghiêm túc với việc luyện tập, và luôn giữ cho việc học có niềm vui.",
     tieuSu: [
-      "Tốt nghiệp ngành Sư phạm Hóa học, Trường Đại học Sư phạm TP. Hồ Chí Minh",
-      "Sáng lập và điều hành S.way, trực tiếp đứng lớp môn Hóa học",
+      "Sáng lập và điều hành S.way",
       "Xây dựng hệ thống học liệu số của S.way: web app luyện tập, kho mô phỏng 3D và thư viện game RPG"
     ]
   },
