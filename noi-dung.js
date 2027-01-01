@@ -256,7 +256,7 @@ window.SWAY = {
   giamDoc: {
     ten: "Giang Nguyễn Thúy Hằng",
     chucDanh: "Giám đốc Trung tâm S.way",
-    anh: "",
+    anh: "assets/giam-doc.jpg",
     loiNgo: "Tôi tin rằng học sinh nào cũng học được, chỉ là mỗi bạn cần một con đường khác nhau. Ở S.way, thầy cô tìm con đường đó cùng các bạn: kiên nhẫn với chỗ chưa hiểu, nghiêm túc với việc luyện tập, và luôn giữ cho việc học có niềm vui.",
     tieuSu: [
       "Tốt nghiệp Trường Đại học Sư phạm Thành phố Hồ Chí Minh",
