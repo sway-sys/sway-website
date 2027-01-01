@@ -259,6 +259,8 @@ window.SWAY = {
     anh: "",
     loiNgo: "Tôi tin rằng học sinh nào cũng học được, chỉ là mỗi bạn cần một con đường khác nhau. Ở S.way, thầy cô tìm con đường đó cùng các bạn: kiên nhẫn với chỗ chưa hiểu, nghiêm túc với việc luyện tập, và luôn giữ cho việc học có niềm vui.",
     tieuSu: [
+      "Tốt nghiệp Trường Đại học Sư phạm Thành phố Hồ Chí Minh",
+      "Master of Education, University of the People",
       "Sáng lập và điều hành S.way",
       "Xây dựng hệ thống học liệu số của S.way: web app luyện tập, kho mô phỏng 3D và thư viện game RPG"
     ]
